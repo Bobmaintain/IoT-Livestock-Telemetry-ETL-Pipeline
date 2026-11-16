@@ -39,6 +39,9 @@ def run_livestock_etl():
     print("\n----- Cleaned Data Preview -----")
     print(cleaned_df.head(15))
 
+     # In a real environment, you would use SQLAchemy to push to the database:
+    # cleaned_df.to_sql('fact_sensor_logs', con=db_engine, if_exists='append', index=False)
+
     # Save the staging output locally for verification
     cleaned_df.to_csv("cleaned_livestock_data.csv", index=False)
     print("\nCleaned data staged at 'cleaned_livestock_data.csv'")
