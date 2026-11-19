@@ -5,4 +5,4 @@ Smart ear-tags and collars track cattle health ( rumination, steps, temperature)
 
 
 ## The Goal
-Build an automated end-to-end pipeline that extracts raw sensor files, transforms/cleans the data, and loads it into a structured SQL database (or CSV file).
+Build an automated end-to-end pipeline that extracts raw sensor data, transforms/cleans the data, and loads it into a structured SQL database (or CSV file).
