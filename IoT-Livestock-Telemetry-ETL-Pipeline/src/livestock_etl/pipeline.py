@@ -59,7 +59,11 @@ def run_pipeline(settings=None):
     curated.to_csv(s.output_dir/'curated_livestock_telemetry.csv', index=False) 
     rejected.to_csv(s.quarantine_dir/'rejected_records.csv', index=False)
     
-    metrics = {'input_records':len(raw), 'curated_records':len(curated), 'rejected_records':len(rejected), 'duplicate_records':int(dup.sum()), 'temperature_anomalies':int(curated.temperature_anomaly.sum()), 'activity_quality_flags':int(curated.activity_data_quality_flag.sum()), 'valid_temperature_mean_c':round(float(curated.body_temp_c.mean()), 2) if curated.body_temp_c.notna().any() else None}
+    metrics = {'input_records':len(raw), 
+               'curated_records':len(curated), 
+               'rejected_records':len(rejected), 
+               'duplicate_records':int(dup.sum()), 
+               'temperature_anomalies':int(curated.temperature_anomaly.sum()), 'activity_quality_flags':int(curated.activity_data_quality_flag.sum()), 'valid_temperature_mean_c':round(float(curated.body_temp_c.mean()), 2) if curated.body_temp_c.notna().any() else None}
     
     pd.DataFrame([metrics]).to_csv(s.output_dir/'etl_run_metrics.csv', index=False) 
     LOGGER.info('ETL completed: %s', metrics)
